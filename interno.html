@@ -329,7 +329,7 @@ details.tema[open]>summary{border-bottom:1px solid #c9d6da}
   }
   window.__guardar=function(origen){
     return fetch(CFG.apps,{method:"POST",body:JSON.stringify({accion:"respuestas",origen:origen,token:TOKEN,
-      datos:window.__datosCliente(),filas:window.__filas(),texto:window.__textoResumen(),valores:valores(),
+      datos:window.__datosCliente(),filas:window.__filas(),texto:window.__textoResumen(),valores:valores(),avance:avance(),
       cambios:Object.keys(CAMBIOS).map(function(k){return CAMBIOS[k]})})}).then(function(r){return r.json()})
       .then(function(j){if(j&&j.ok)CAMBIOS={};return j});
   };
@@ -341,15 +341,16 @@ details.tema[open]>summary{border-bottom:1px solid #c9d6da}
     if(!CFG.apps||!TOKEN||!listo)return;
     var v=valores(),js=JSON.stringify(v); if(js===ultimo)return;
     estadoPill("Guardando…","");
-    fetch(CFG.apps,{method:"POST",body:JSON.stringify({accion:"estado",origen:INTERNO?"reunion":"cliente",token:TOKEN,valores:v})})
+    fetch(CFG.apps,{method:"POST",body:JSON.stringify({accion:"estado",origen:INTERNO?"reunion":"cliente",token:TOKEN,valores:v,filas:window.__filas(),avance:avance()})})
       .then(function(r){return r.json()}).then(function(j){
         if(!j.ok)throw new Error(j.error);ultimo=js;estadoPill("Guardado ✓","ok");setTimeout(function(){if(pill.className==="ok")estadoPill("")},2500);
       }).catch(function(){estadoPill("Sin conexión: se guarda al volver","err")});
   }
+  function avance(){var t=$('.tab[data-p="p-res"] small');return t?t.textContent:""}
   function programar(){if(!listo)return;clearTimeout(timer);timer=setTimeout(autoguardar,2000)}
   document.addEventListener('input',programar);document.addEventListener('change',programar);
   window.addEventListener('beforeunload',function(){if(listo&&TOKEN&&JSON.stringify(valores())!==ultimo&&navigator.sendBeacon)
-    navigator.sendBeacon(CFG.apps,JSON.stringify({accion:"estado",origen:INTERNO?"reunion":"cliente",token:TOKEN,valores:valores()}))});
+    navigator.sendBeacon(CFG.apps,JSON.stringify({accion:"estado",origen:INTERNO?"reunion":"cliente",token:TOKEN,valores:valores(),filas:window.__filas(),avance:avance()}))});
   // link personalizado: trae todo lo cargado hasta ahora (estudio + cliente)
   if(CFG.apps&&TOKEN){
     estadoPill("Cargando lo guardado…","");
