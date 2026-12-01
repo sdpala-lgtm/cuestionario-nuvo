@@ -93,7 +93,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}.dlg{padding:18px 20px}.dlg-h{displa
 <div class="bar" style="margin-top:12px"><button class="btn pri" id="e-wa">Enviar por WhatsApp</button><button class="btn" id="e-mail">Enviar por correo</button><button class="btn" id="e-copiar">Copiar mensaje</button></div>
 <div id="e-msg" class="msg"></div></div></dialog>
 <dialog id="dlg-resp"><div class="dlg"><div class="dlg-h"><h2 id="r-tit">Respuestas</h2><button class="x">×</button></div><div id="r-cuerpo"></div></div></dialog>
-<script src="config.js"></script><script>
+<script>document.write('<script src="config.js?'+Date.now()+'"><\/script>')</script><script>
 (function(){
 var CFG=window.CUESTIONARIO_CFG||{}, URL_=CFG.apps||"", MARCA="nuvo", KEYN="panel_clave_"+MARCA;
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
